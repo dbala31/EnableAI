@@ -1,0 +1,125 @@
+@import "tailwindcss";
+
+@theme {
+  /* Reset all defaults */
+  --color-*: initial;
+  --font-*: initial;
+
+  /* Color Palette — OKLCH (Monochrome) */
+  --color-background: oklch(0.10 0 0);
+  --color-surface: oklch(0.14 0 0);
+  --color-surface-hover: oklch(0.18 0 0);
+  --color-border: oklch(0.24 0 0);
+  --color-border-hover: oklch(0.34 0 0);
+  --color-text: oklch(0.95 0 0);
+  --color-text-secondary: oklch(0.62 0 0);
+  --color-text-muted: oklch(0.45 0 0);
+  --color-accent: oklch(0.95 0 0);
+  --color-accent-hover: oklch(1.0 0 0);
+  --color-accent-muted: oklch(0.95 0 0 / 0.12);
+  --color-destructive: oklch(0.65 0.2 25);
+  --color-destructive-fg: oklch(0.95 0.01 25);
+  --color-success: oklch(0.70 0.15 155);
+
+  /* Typography */
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+  --text-display: 3.75rem;
+  --text-h1: 2.5rem;
+  --text-h2: 1.875rem;
+  --text-h3: 1.25rem;
+  --text-body: 1rem;
+  --text-body-lg: 1.125rem;
+  --text-sm: 0.875rem;
+  --text-xs: 0.75rem;
+  --text-mono: 0.875rem;
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px oklch(0 0 0 / 0.15);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.2), 0 2px 4px -2px oklch(0 0 0 / 0.15);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.25), 0 4px 6px -4px oklch(0 0 0 / 0.15);
+  --shadow-accent: 0 0 0 3px oklch(0.95 0 0 / 0.2);
+
+  /* Breakpoints */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+
+  /* Spacing */
+  --spacing: 4px;
+
+  /* Animations */
+  --animate-fade-in: fade-in 0.4s var(--ease-out);
+  --animate-fade-in-up: fade-in-up 0.4s var(--ease-out);
+  --animate-slide-in: slide-in 0.25s var(--ease-out);
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slide-in {
+    from { opacity: 0; transform: translateX(8px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
+/* Motion tokens as CSS variables */
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.87, 0, 0.13, 1);
+  --duration-fast: 150ms;
+  --duration-normal: 250ms;
+  --duration-slow: 400ms;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-normal: 0ms;
+    --duration-slow: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Base styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus styles */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--shadow-accent);
+  border-radius: var(--radius-md);
+}
+
+/* Selection */
+::selection {
+  background-color: oklch(0.95 0 0 / 0.25);
+  color: oklch(0.10 0 0);
+}
